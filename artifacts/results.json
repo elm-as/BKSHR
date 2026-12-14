@@ -1,0 +1,471 @@
+{
+  "dataset": {
+    "hours_in_file": 17379,
+    "hours_modelled": 17075,
+    "first_hour": "2011-01-01 00:00:00",
+    "last_hour": "2012-12-31 23:00:00"
+  },
+  "audit": [
+    {
+      "check": "casual + registered != cnt",
+      "count": 0,
+      "action": "none needed"
+    },
+    {
+      "check": "Hours absent from the file",
+      "count": 165,
+      "action": "left absent; 8 days miss 6+ hours (system outages)"
+    },
+    {
+      "check": "Humidity recorded as 0 %",
+      "count": 22,
+      "action": "set to missing (1 day with a stuck sensor)"
+    },
+    {
+      "check": "Heavy rain (weathersit = 4)",
+      "count": 3,
+      "action": "merged into light rain or snow"
+    }
+  ],
+  "kpis": {
+    "naive_rmsle_forward": 0.5593,
+    "glm_rmsle_forward": 0.3786,
+    "lgbm_rmsle_forward": 0.3551,
+    "lgbm_summed_rmsle_forward": 0.3455,
+    "lgbm_rmsle_shuffled": 0.3014,
+    "rain_casual_pct": -33.9,
+    "rain_registered_pct": -30.7,
+    "casual_at_6c_pct_of_peak": 27.0,
+    "registered_at_6c_pct_of_peak": 74.0
+  },
+  "metrics": [
+    {
+      "target": "casual",
+      "model": "LightGBM Poisson",
+      "rmsle": 0.4973,
+      "mae": 11.3646,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "casual",
+      "model": "Poisson GLM",
+      "rmsle": 0.5317,
+      "mae": 12.1444,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "casual",
+      "model": "Seasonal naive (same hour last week)",
+      "rmsle": 0.7723,
+      "mae": 19.8577,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "cnt",
+      "model": "LightGBM Poisson",
+      "rmsle": 0.3551,
+      "mae": 38.6237,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "cnt",
+      "model": "LightGBM Poisson (casual + registered)",
+      "rmsle": 0.3455,
+      "mae": 38.4161,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "cnt",
+      "model": "Poisson GLM",
+      "rmsle": 0.3786,
+      "mae": 42.722,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "cnt",
+      "model": "Seasonal naive (same hour last week)",
+      "rmsle": 0.5593,
+      "mae": 63.1656,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "registered",
+      "model": "LightGBM Poisson",
+      "rmsle": 0.3582,
+      "mae": 32.5917,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "registered",
+      "model": "Poisson GLM",
+      "rmsle": 0.3893,
+      "mae": 34.9778,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "registered",
+      "model": "Seasonal naive (same hour last week)",
+      "rmsle": 0.5636,
+      "mae": 50.3131,
+      "n_hours": 4337.0,
+      "scheme": "Forward monthly refits"
+    },
+    {
+      "target": "casual",
+      "model": "LightGBM Poisson",
+      "rmsle": 0.4643,
+      "mae": 9.6111,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "casual",
+      "model": "Poisson GLM",
+      "rmsle": 0.5255,
+      "mae": 11.7772,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "casual",
+      "model": "Seasonal naive (same hour last week)",
+      "rmsle": 0.7723,
+      "mae": 19.8577,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "cnt",
+      "model": "LightGBM Poisson",
+      "rmsle": 0.3014,
+      "mae": 31.8624,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "cnt",
+      "model": "LightGBM Poisson (casual + registered)",
+      "rmsle": 0.2957,
+      "mae": 30.9693,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "cnt",
+      "model": "Poisson GLM",
+      "rmsle": 0.3688,
+      "mae": 41.8878,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "cnt",
+      "model": "Seasonal naive (same hour last week)",
+      "rmsle": 0.5593,
+      "mae": 63.1656,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "registered",
+      "model": "LightGBM Poisson",
+      "rmsle": 0.3025,
+      "mae": 26.2234,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "registered",
+      "model": "Poisson GLM",
+      "rmsle": 0.3757,
+      "mae": 34.2654,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    },
+    {
+      "target": "registered",
+      "model": "Seasonal naive (same hour last week)",
+      "rmsle": 0.5636,
+      "mae": 50.3131,
+      "n_hours": 4337.0,
+      "scheme": "Shuffled 5-fold"
+    }
+  ],
+  "weather": [
+    {
+      "rider": "casual",
+      "weather": "Clear",
+      "mean_rentals": 43.8007,
+      "relative_pct": 100.0
+    },
+    {
+      "rider": "casual",
+      "weather": "Mist or cloudy",
+      "mean_rentals": 41.2876,
+      "relative_pct": 94.2624
+    },
+    {
+      "rider": "casual",
+      "weather": "Light rain or snow",
+      "mean_rentals": 28.9596,
+      "relative_pct": 66.1167
+    },
+    {
+      "rider": "registered",
+      "weather": "Clear",
+      "mean_rentals": 198.1302,
+      "relative_pct": 100.0
+    },
+    {
+      "rider": "registered",
+      "weather": "Mist or cloudy",
+      "mean_rentals": 189.5768,
+      "relative_pct": 95.6829
+    },
+    {
+      "rider": "registered",
+      "weather": "Light rain or snow",
+      "mean_rentals": 137.3952,
+      "relative_pct": 69.3459
+    }
+  ],
+  "temperature": [
+    {
+      "rider": "casual",
+      "temp_c": 0,
+      "mean_rentals": 11.2531,
+      "relative_pct": 22.372
+    },
+    {
+      "rider": "casual",
+      "temp_c": 2,
+      "mean_rentals": 11.9003,
+      "relative_pct": 23.6586
+    },
+    {
+      "rider": "casual",
+      "temp_c": 4,
+      "mean_rentals": 12.9329,
+      "relative_pct": 25.7115
+    },
+    {
+      "rider": "casual",
+      "temp_c": 6,
+      "mean_rentals": 13.5817,
+      "relative_pct": 27.0013
+    },
+    {
+      "rider": "casual",
+      "temp_c": 8,
+      "mean_rentals": 14.13,
+      "relative_pct": 28.0915
+    },
+    {
+      "rider": "casual",
+      "temp_c": 10,
+      "mean_rentals": 16.5656,
+      "relative_pct": 32.9337
+    },
+    {
+      "rider": "casual",
+      "temp_c": 12,
+      "mean_rentals": 19.5966,
+      "relative_pct": 38.9594
+    },
+    {
+      "rider": "casual",
+      "temp_c": 14,
+      "mean_rentals": 24.1403,
+      "relative_pct": 47.9928
+    },
+    {
+      "rider": "casual",
+      "temp_c": 16,
+      "mean_rentals": 29.4848,
+      "relative_pct": 58.6179
+    },
+    {
+      "rider": "casual",
+      "temp_c": 18,
+      "mean_rentals": 39.4766,
+      "relative_pct": 78.4824
+    },
+    {
+      "rider": "casual",
+      "temp_c": 20,
+      "mean_rentals": 43.425,
+      "relative_pct": 86.332
+    },
+    {
+      "rider": "casual",
+      "temp_c": 22,
+      "mean_rentals": 46.2089,
+      "relative_pct": 91.8666
+    },
+    {
+      "rider": "casual",
+      "temp_c": 24,
+      "mean_rentals": 47.3827,
+      "relative_pct": 94.2003
+    },
+    {
+      "rider": "casual",
+      "temp_c": 26,
+      "mean_rentals": 49.2323,
+      "relative_pct": 97.8774
+    },
+    {
+      "rider": "casual",
+      "temp_c": 28,
+      "mean_rentals": 50.2948,
+      "relative_pct": 99.9897
+    },
+    {
+      "rider": "casual",
+      "temp_c": 30,
+      "mean_rentals": 50.3,
+      "relative_pct": 100.0
+    },
+    {
+      "rider": "casual",
+      "temp_c": 32,
+      "mean_rentals": 50.076,
+      "relative_pct": 99.5548
+    },
+    {
+      "rider": "casual",
+      "temp_c": 34,
+      "mean_rentals": 46.2041,
+      "relative_pct": 91.857
+    },
+    {
+      "rider": "casual",
+      "temp_c": 36,
+      "mean_rentals": 40.7095,
+      "relative_pct": 80.9334
+    },
+    {
+      "rider": "registered",
+      "temp_c": 0,
+      "mean_rentals": 139.0381,
+      "relative_pct": 67.0287
+    },
+    {
+      "rider": "registered",
+      "temp_c": 2,
+      "mean_rentals": 139.2814,
+      "relative_pct": 67.146
+    },
+    {
+      "rider": "registered",
+      "temp_c": 4,
+      "mean_rentals": 140.0114,
+      "relative_pct": 67.4979
+    },
+    {
+      "rider": "registered",
+      "temp_c": 6,
+      "mean_rentals": 153.4116,
+      "relative_pct": 73.958
+    },
+    {
+      "rider": "registered",
+      "temp_c": 8,
+      "mean_rentals": 158.8206,
+      "relative_pct": 76.5656
+    },
+    {
+      "rider": "registered",
+      "temp_c": 10,
+      "mean_rentals": 161.7492,
+      "relative_pct": 77.9774
+    },
+    {
+      "rider": "registered",
+      "temp_c": 12,
+      "mean_rentals": 170.8603,
+      "relative_pct": 82.3698
+    },
+    {
+      "rider": "registered",
+      "temp_c": 14,
+      "mean_rentals": 176.4804,
+      "relative_pct": 85.0792
+    },
+    {
+      "rider": "registered",
+      "temp_c": 16,
+      "mean_rentals": 182.1099,
+      "relative_pct": 87.7931
+    },
+    {
+      "rider": "registered",
+      "temp_c": 18,
+      "mean_rentals": 188.202,
+      "relative_pct": 90.73
+    },
+    {
+      "rider": "registered",
+      "temp_c": 20,
+      "mean_rentals": 193.8209,
+      "relative_pct": 93.4388
+    },
+    {
+      "rider": "registered",
+      "temp_c": 22,
+      "mean_rentals": 202.2601,
+      "relative_pct": 97.5073
+    },
+    {
+      "rider": "registered",
+      "temp_c": 24,
+      "mean_rentals": 204.8729,
+      "relative_pct": 98.7669
+    },
+    {
+      "rider": "registered",
+      "temp_c": 26,
+      "mean_rentals": 206.2444,
+      "relative_pct": 99.4281
+    },
+    {
+      "rider": "registered",
+      "temp_c": 28,
+      "mean_rentals": 207.4308,
+      "relative_pct": 100.0
+    },
+    {
+      "rider": "registered",
+      "temp_c": 30,
+      "mean_rentals": 202.8936,
+      "relative_pct": 97.8127
+    },
+    {
+      "rider": "registered",
+      "temp_c": 32,
+      "mean_rentals": 196.8663,
+      "relative_pct": 94.907
+    },
+    {
+      "rider": "registered",
+      "temp_c": 34,
+      "mean_rentals": 193.5329,
+      "relative_pct": 93.3
+    },
+    {
+      "rider": "registered",
+      "temp_c": 36,
+      "mean_rentals": 182.2367,
+      "relative_pct": 87.8542
+    }
+  ]
+}
